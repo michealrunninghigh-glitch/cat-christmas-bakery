@@ -13,6 +13,7 @@ import struct
 import zlib
 
 SS = 2                      # supersampling factor
+CURVE_STEPS = 60            # quadratic-curve stroke segments (smooth, cheap)
 W = H = 1024
 CW = CH = W * SS
 
@@ -114,8 +115,8 @@ class Canvas:
         if len(pts) == 3:
             (x0, y0), (x1, y1), (x2, y2) = pts
             prev = None
-            for i in range(61):
-                t = i / 60
+            for i in range(CURVE_STEPS + 1):
+                t = i / CURVE_STEPS
                 x = (1-t)**2*x0 + 2*(1-t)*t*x1 + t*t*x2
                 y = (1-t)**2*y0 + 2*(1-t)*t*y1 + t*t*y2
                 if prev:
